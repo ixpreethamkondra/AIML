@@ -27,6 +27,10 @@ public class binaryt {
         dfs(root);
         System.out.println();
         bfs(root);
+        
+        int hei=ht(root);
+        System.out.println("xcvbnm");
+        System.out.println(hei+" height");
     }
 
     public static void dfs(Node1 n) {
@@ -57,5 +61,13 @@ public class binaryt {
 
             System.out.print(curr.data + "-->");
         }
+    }
+    public static int ht(Node1 root)
+    {
+        if(root==null) return 0;
+        int left=ht(root.left);
+        int right=ht(root.right);
+        int max=1+Math.max(left,right);
+        return max;
     }
 }
